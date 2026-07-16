@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: eea
+    database: paris-air-quality-502107
+    schema: staging
+    tables:
+      - name: pm25_fr_raw

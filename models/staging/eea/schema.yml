@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_eea__pm25_fr
+    columns:
+      - name: sampling_point
+        tests:
+          - not_null
+
+      - name: pm25_ug_m3
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+      - name: validity
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1]
+                quote: false
