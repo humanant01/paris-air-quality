@@ -1,0 +1,17 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# data
+data/raw/
+data/staging/
+
+# credentials
+*.json
+!package.json
