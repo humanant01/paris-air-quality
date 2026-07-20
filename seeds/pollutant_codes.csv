@@ -1,0 +1,10 @@
+pollutant_code,pollutant_name,pollutant_label
+1,SO2,Sulphur dioxide (air)
+5,PM10,Particulate matter < 10 µm (aerosol)
+6001,PM2.5,Particulate matter < 2.5 µm (aerosol)
+7,O3,Ozone (air)
+8,NO2,Nitrogen dioxide (air)
+9,NOX,Nitrogen oxides (air)
+10,CO,Carbon monoxide (air)
+12,Pb,Lead (aerosol)
+20,C6H6,Benzene (air)
