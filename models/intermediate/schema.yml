@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_eea__pm25_enriched
+    description: PM2.5 measurements enriched with readable pollutant names via the pollutant_codes seed.
+    columns:
+      - name: sampling_point
+        tests:
+          - not_null
+
+      - name: pollutant_code
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pollutant_codes')
+              field: pollutant_code
+
+      - name: pollutant_name
+        tests:
+          - not_null
+
+      - name: measurement_start
+        tests:
+          - not_null
+
+      - name: pm25_ug_m3
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+      - name: validity
+        tests:
+          - accepted_values:
+              values: [1]
+              quote: false
